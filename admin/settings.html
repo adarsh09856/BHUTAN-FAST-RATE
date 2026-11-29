@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light only">
   <title>Platform Settings &amp; RBAC — Bhutan Fast Rate Operations</title>
   <link rel="stylesheet" href="../css/tour-theme.css">
-  <link rel="stylesheet" href="css/admin-theme.css">
+  <link rel="stylesheet" href="css/admin-theme.css?v=20261129">
 </head>
 <body class="admin-layout">
   <aside id="adminSidebar" class="admin-sidebar"></aside>
@@ -35,11 +35,14 @@
       </div>
 
       <form id="settingsForm" class="space-y-6">
-        <!-- 1. SDF & Pricing Engine -->
+        <!-- 1. Royal Government SDF, Visa & FX Engine -->
         <section class="stat-card space-y-4">
-          <div class="border-b border-zinc-700 pb-3">
-            <h2 class="text-base font-extrabold text-white">1. Royal Government SDF &amp; Pricing Engine</h2>
-            <p class="text-[11px] text-zinc-400">Directly powers the live SDF Calculator, public checkout, and concierge booking quotes.</p>
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-700 pb-3">
+            <div>
+              <h2 class="text-base font-extrabold text-white">1. Royal Government SDF, Visa &amp; FX Engine</h2>
+              <p class="text-[11px] text-zinc-400">Authoritative tax, visa, exchange-rate, and booking deposit rules. Tour package &amp; tailor-made daily rates are managed under Tour Packages.</p>
+            </div>
+            <a href="tours-manager.html#custom-pricing-defaults" class="admin-btn admin-btn-secondary admin-btn-sm">Manage Package Rates &rarr;</a>
           </div>
 
           <div class="admin-grid-4 text-xs">
@@ -65,10 +68,6 @@
               <input type="number" id="visa_fee_usd" required min="0" class="w-full px-3 py-2 rounded-lg border border-zinc-600 font-bold">
             </div>
             <div>
-              <label for="child_6_12_package_discount_pct" class="block font-bold text-zinc-300 mb-1">Child 6–12 Package Discount (%)</label>
-              <input type="number" id="child_6_12_package_discount_pct" min="0" max="100" class="w-full px-3 py-2 rounded-lg border border-zinc-600 font-bold">
-            </div>
-            <div>
               <label for="booking_deposit_percent" class="block font-bold text-zinc-300 mb-1">Default Booking Deposit (%)</label>
               <input type="number" id="booking_deposit_percent" min="1" max="100" class="w-full px-3 py-2 rounded-lg border border-zinc-600 font-bold">
             </div>
@@ -82,27 +81,6 @@
             <div>
               <label for="sdf_waiver_percent" class="block font-bold text-zinc-300 mb-1">SDF Waiver Discount (%)</label>
               <input type="number" id="sdf_waiver_percent" min="0" max="100" value="0" class="w-full px-3 py-2 rounded-lg border border-zinc-600 font-bold">
-            </div>
-
-            <div>
-              <label for="hotel_4star_surcharge_usd" class="block font-bold text-zinc-300 mb-1">4-Star Fallback Surcharge (USD)</label>
-              <input type="number" id="hotel_4star_surcharge_usd" min="0" class="w-full px-3 py-2 rounded-lg border border-zinc-600 font-bold">
-            </div>
-            <div>
-              <label for="hotel_5star_surcharge_usd" class="block font-bold text-zinc-300 mb-1">5-Star Fallback Surcharge (USD)</label>
-              <input type="number" id="hotel_5star_surcharge_usd" min="0" class="w-full px-3 py-2 rounded-lg border border-zinc-600 font-bold">
-            </div>
-            <div>
-              <label for="custom_daily_rate_3star" class="block font-bold text-zinc-300 mb-1">Custom Trip 3★ Daily Rate (USD)</label>
-              <input type="number" id="custom_daily_rate_3star" min="0" class="w-full px-3 py-2 rounded-lg border border-zinc-600 font-bold">
-            </div>
-            <div>
-              <label for="custom_daily_rate_4star" class="block font-bold text-zinc-300 mb-1">Custom Trip 4★ Daily Rate (USD)</label>
-              <input type="number" id="custom_daily_rate_4star" min="0" class="w-full px-3 py-2 rounded-lg border border-zinc-600 font-bold">
-            </div>
-            <div>
-              <label for="custom_daily_rate_5star" class="block font-bold text-zinc-300 mb-1">Custom Trip 5★ Daily Rate (USD)</label>
-              <input type="number" id="custom_daily_rate_5star" min="0" class="w-full px-3 py-2 rounded-lg border border-zinc-600 font-bold">
             </div>
           </div>
         </section>
@@ -377,7 +355,7 @@
   </div>
 
   <script src="../js/api-client.js"></script>
-  <script src="js/admin-app.js"></script>
+  <script src="js/admin-app.js?v=20261129"></script>
   <script>
     AdminApp.requireAuth();
     AdminApp.renderSidebar('settings');
@@ -394,9 +372,6 @@
       'sdf_child_6_12_discount',
       'usd_to_inr_rate',
       'visa_fee_usd',
-      'child_6_12_package_discount_pct',
-      'hotel_4star_surcharge_usd',
-      'hotel_5star_surcharge_usd',
       'sdf_waiver_active',
       'sdf_waiver_percent',
       'company_name',
@@ -448,9 +423,6 @@
 
         // Aliased canonical keys
         setInputValue('booking_deposit_percent', dict.booking_deposit_percent ?? dict.deposit_percent ?? '30');
-        setInputValue('custom_daily_rate_3star', dict.custom_daily_rate_3star ?? dict.custom_daily_rate_3star_usd ?? '220');
-        setInputValue('custom_daily_rate_4star', dict.custom_daily_rate_4star ?? dict.custom_daily_rate_4star_usd ?? '295');
-        setInputValue('custom_daily_rate_5star', dict.custom_daily_rate_5star ?? dict.custom_daily_rate_5star_usd ?? '490');
         setInputValue('bank_account_name', dict.bank_account_name ?? dict.bank_beneficiary ?? '');
         setInputValue('bank_routing_info', dict.bank_routing_info ?? dict.bank_instructions ?? '');
         setInputValue('whatsapp_webhook_url', dict.whatsapp_webhook_url ?? dict.whatsapp_api_url ?? '');
@@ -492,16 +464,6 @@
         const depositPct = document.getElementById('booking_deposit_percent').value.trim();
         payload.booking_deposit_percent = depositPct;
         payload.deposit_percent = depositPct;
-
-        const r3 = document.getElementById('custom_daily_rate_3star').value.trim();
-        const r4 = document.getElementById('custom_daily_rate_4star').value.trim();
-        const r5 = document.getElementById('custom_daily_rate_5star').value.trim();
-        payload.custom_daily_rate_3star = r3;
-        payload.custom_daily_rate_3star_usd = r3;
-        payload.custom_daily_rate_4star = r4;
-        payload.custom_daily_rate_4star_usd = r4;
-        payload.custom_daily_rate_5star = r5;
-        payload.custom_daily_rate_5star_usd = r5;
 
         const bankAccName = document.getElementById('bank_account_name').value.trim();
         payload.bank_account_name = bankAccName;
